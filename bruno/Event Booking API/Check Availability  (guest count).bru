@@ -1,0 +1,20 @@
+meta {
+  name: Check Availability  (guest count)
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://127.0.0.1:8000/api/events/1/availability?guest=6
+  body: none
+  auth: inherit
+}
+
+params:query {
+  guest: 6
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

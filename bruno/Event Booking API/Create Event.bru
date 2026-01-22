@@ -1,0 +1,27 @@
+meta {
+  name: Create Event
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://127.0.0.1:8000/api/events
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Spelling Bee 2026",
+    "location": "Lagos",
+    "description": "National spelling competition",
+    "price": 0,
+    "guest_count": 5,
+    "event_date": "2026-03-15"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
