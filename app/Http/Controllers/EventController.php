@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Event;
+use App\Http\Resources\EventResource;
 use Carbon\Carbon;
 
 class EventController extends Controller
@@ -21,28 +22,23 @@ class EventController extends Controller
 
         $event = Event::create($validated);
 
-        return response()->json($event, 201);
+        return (new EventResource($event))
+            ->reponse()
+            ->setStatusCode(201);
     }
 
     public function index()
     {
         $today = Carbon::today();
 
-        $events = Event::whereDate('event_date', '>=', $today)->get();
+        $events = Event::whereDate('event_date', '>=', $today)
+            ->paginate(10);
 
-        return response()->json($events);
+        return EventResource::collection($events);
     }
 
     public function show(Event $event)
     {
-        return response()->json([
-            'id' => $event->id,
-            'name' => $event->name,
-            'location' => $event->location,
-            'description' => $event->description,
-            'price' => $event->price == 0 ? 'free' : $event->price,
-            'guest_count' => $event->guest_count,
-            'event_date' => $event->event_date,
-        ]);
+        return new EventResource($event);
     }
 }
