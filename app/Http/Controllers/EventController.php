@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use App\Models\Event;
 use App\Http\Resources\EventResource;
 use Carbon\Carbon;
@@ -31,8 +32,12 @@ class EventController extends Controller
     {
         $today = Carbon::today();
 
-        $events = Event::whereDate('event_date', '>=', $today)
-            ->paginate(10);
+        $events = Cache::remember('events_from_today', 60,                       
+        function () use ($today) {
+            return Event::whereDate('event_date', '>=', $today)
+                ->paginate(10);
+        }
+    );
 
         return EventResource::collection($events);
     }
